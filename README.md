@@ -78,10 +78,10 @@
     <td width="50%" valign="top">
       <strong>Public activity</strong><br><br>
       <!-- RECENT_ACTIVITY:START -->
+- Pushed to [`Jyotiraditya21-bug/LLMBench`](https://github.com/Jyotiraditya21-bug/LLMBench)
 - Created a ref in [`Jyotiraditya21-bug/LLMBench`](https://github.com/Jyotiraditya21-bug/LLMBench)
 - Commented in [`run-llama/llama_index`](https://github.com/run-llama/llama_index)
 - Created a ref in [`Jyotiraditya21-bug/InSightForge`](https://github.com/Jyotiraditya21-bug/InSightForge)
-- Updated a pull request in [`Jyotiraditya21-bug/LLMBench`](https://github.com/Jyotiraditya21-bug/LLMBench)
       <!-- RECENT_ACTIVITY:END -->
     </td>
   </tr>
@@ -100,7 +100,7 @@
   <br><br>
   <img src="https://komarev.com/ghpvc/?username=Jyotiraditya21-bug&label=PROFILE+VIEWS&color=1E293B&style=flat-square" alt="Profile views">
   <br><br>
-  <sub>UPDATED 28 Nov 2026 · 11:54 UTC</sub>
+  <sub>UPDATED 29 Nov 2026 · 12:03 UTC</sub>
 </div>
 
 <img width="100%" src="assets/divider.svg" alt="Section divider">
