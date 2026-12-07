@@ -1,0 +1,75 @@
+name: Capture Screenshots
+
+on:
+  schedule:
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright
+        run: |
+          npm install playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      - name: Capture
+        run: |
+          mkdir -p assets/screens
+          node - <<'EOF'
+          const { chromium } = require('playwright');
+          const targets = [
+            ['portfolio', 'https://jyotiraditya.is-a.dev'],
+            ['permission-aware-rag', 'https://jyotiraditya21-bug.github.io/permission-aware-RAG/'],
+            ['luminate-ai', 'https://luminate-ai-rag.vercel.app'],
+            ['repomind', 'https://jyotiraditya21-bug.github.io/RepoMind/'],
+            ['pixelpilot', 'https://jyotiraditya21-bug.github.io/pixelpilot/dashboard/'],
+          ];
+          (async () => {
+            const browser = await chromium.launch();
+            const ctx = await browser.newContext({
+              viewport: { width: 1440, height: 900 },
+              colorScheme: 'dark',
+            });
+            for (const [name, url] of targets) {
+              const page = await ctx.newPage();
+              try {
+                await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
+              } catch (e) {
+                console.log('slow load, capturing anyway:', name);
+              }
+              try {
+                await page.waitForTimeout(3500);
+                await page.screenshot({
+                  path: `assets/screens/${name}.jpg`,
+                  type: 'jpeg',
+                  quality: 85,
+                });
+                console.log('captured', name);
+              } catch (e) {
+                console.log('FAILED', name, e.message);
+              }
+              await page.close();
+            }
+            await browser.close();
+          })();
+          EOF
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/screens
+          git diff --cached --quiet || git commit -m "chore: refresh project screenshots"
+          git pull --rebase origin main
+          git push
