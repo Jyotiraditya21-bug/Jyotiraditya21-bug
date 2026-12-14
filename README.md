@@ -143,10 +143,10 @@
     <td width="50%" valign="top">
       <strong>Public activity</strong><br><br>
       <!-- RECENT_ACTIVITY:START -->
-- Commented in [`run-llama/llama_index`](https://github.com/run-llama/llama_index)
-- Updated a pull request in [`Jyotiraditya21-bug/InSightForge`](https://github.com/Jyotiraditya21-bug/InSightForge)
-- Updated an issue in [`Jyotiraditya21-bug/InSightForge`](https://github.com/Jyotiraditya21-bug/InSightForge)
-- Pushed to [`Jyotiraditya21-bug/OMNI_AGENT`](https://github.com/Jyotiraditya21-bug/OMNI_AGENT)
+- Updated an issue in [`Jyotiraditya21-bug/LLMBench`](https://github.com/Jyotiraditya21-bug/LLMBench)
+- Updated a pull request in [`run-llama/llama_index`](https://github.com/run-llama/llama_index)
+- Updated a pull request in [`Jyotiraditya21-bug/LLMBench`](https://github.com/Jyotiraditya21-bug/LLMBench)
+- Forked [`run-llama/llama_index`](https://github.com/run-llama/llama_index)
       <!-- RECENT_ACTIVITY:END -->
     </td>
   </tr>
@@ -165,7 +165,7 @@
   <br><br>
   <img src="https://komarev.com/ghpvc/?username=Jyotiraditya21-bug&label=PROFILE+VIEWS&color=1E293B&style=flat-square" alt="Profile views">
   <br><br>
-  <sub>UPDATED 13 Dec 2026 · 17:53 UTC</sub>
+  <sub>UPDATED 14 Dec 2026 · 19:28 UTC</sub>
 </div>
 
 <img width="100%" src="assets/divider.svg" alt="Section divider">
