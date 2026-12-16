@@ -1,4 +1,4 @@
-import { PIXEL_FONT_5X7, escXml, seededRand, shortHash } from './theme.mjs';
+import { PIXEL_FONT_5X7, escXml, shortHash } from './theme.mjs';
 import { embeddedFontCss } from './fonts.mjs';
 import { renderIcon } from './icons.mjs';
 
@@ -95,20 +95,18 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
     .map((rects, idx) => `<g class="av w${idx}">${rects.join('')}</g>`)
     .join('');
 
-  // Right: 5x7 pixel font embedded in a contribution square matrix.
+  // Right: 5x7 pixel font rendered cleanly with red squares only.
   const colsPerChar = 5;
   const charGap = 1;
   const wordCols = nameUpper.length * colsPerChar + Math.max(0, nameUpper.length - 1) * charGap;
-  const gridCols = Math.max(wordCols + 4, 34);
-  const gridRows = 9;
-  const padLeft = Math.floor((gridCols - wordCols) / 2);
-  const padTop = 1;
+  const gridCols = wordCols;
+  const gridRows = 7;
+  const padLeft = 0;
   const gX0 = 424;
-  const gY0 = 96;
-  const gWidth = 812;
-  const gStep = Math.floor(gWidth / gridCols);
-  const gCell = Math.max(10, gStep - 4);
-  const rng = seededRand(20261216);
+  const gY0 = 108;
+  const gWidth = 800;
+  const gStep = Math.min(26, Math.floor(gWidth / gridCols));
+  const gCell = Math.max(12, gStep - 5);
 
   const letterSet = new Set();
   for (let i = 0; i < nameUpper.length; i += 1) {
@@ -117,35 +115,24 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
     for (let r = 0; r < 7; r += 1) {
       for (let c = 0; c < 5; c += 1) {
         if (glyph[r][c] === '1') {
-          letterSet.add(`${padTop + r},${cOff + c}`);
+          letterSet.add(`${r},${cOff + c}`);
         }
       }
     }
   }
 
-  const bgGroups = [[], [], []];
   const fgCols = Array.from({ length: gridCols }, () => []);
   for (let r = 0; r < gridRows; r += 1) {
     for (let c = 0; c < gridCols; c += 1) {
-      const x = gX0 + c * gStep;
-      const y = gY0 + r * gStep;
-      const key = `${r},${c}`;
-      if (letterSet.has(key)) {
+      if (letterSet.has(`${r},${c}`)) {
+        const x = gX0 + c * gStep;
+        const y = gY0 + r * gStep;
         fgCols[c].push(
-          `<rect x="${x}" y="${y}" width="${gCell}" height="${gCell}" rx="3" fill="${theme.squares[3]}"/>`
-        );
-      } else {
-        const randLv = rng() > 0.65 ? (rng() > 0.45 ? 2 : 1) : 0;
-        bgGroups[(r + c) % 3].push(
-          `<rect x="${x}" y="${y}" width="${gCell}" height="${gCell}" rx="3" fill="${theme.squares[randLv]}"/>`
+          `<rect x="${x}" y="${y}" width="${gCell}" height="${gCell}" rx="3.5" fill="${theme.squares[3]}"/>`
         );
       }
     }
   }
-
-  const bgMarkup = bgGroups
-    .map((rects, idx) => `<g class="bgGrid bg${idx}">${rects.join('')}</g>`)
-    .join('');
 
   const fgGroups = fgCols
     .map((rects, col) =>
@@ -170,44 +157,23 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
       91% { opacity: 0.08; }
       100% { opacity: 0.08; }
     }
-    @keyframes bgSettle {
-      0% { opacity: 0.92; }
-      12% { opacity: 0.42; }
-      82% { opacity: 0.42; }
-      92% { opacity: 0.92; }
-      100% { opacity: 0.92; }
-    }
     @keyframes nameLight {
-      0% { opacity: 0.10; transform: scale(0.65); }
+      0% { opacity: 0.08; transform: scale(0.65); }
       7% { opacity: 1; transform: scale(1.08); }
-      13% { opacity: 1; transform: scale(1); }
+      14% { opacity: 1; transform: scale(1); }
       82% { opacity: 1; transform: scale(1); }
-      91% { opacity: 0.10; transform: scale(0.65); }
-      100% { opacity: 0.10; transform: scale(0.65); }
-    }
-    @keyframes sweepGlow {
-      0%, 26% { opacity: 0; transform: translateX(-180px); }
-      38% { opacity: 0.55; }
-      54% { opacity: 0; transform: translateX(840px); }
-      100% { opacity: 0; transform: translateX(840px); }
+      91% { opacity: 0.08; transform: scale(0.65); }
+      100% { opacity: 0.08; transform: scale(0.65); }
     }
     .av { animation: sqPop ${CYCLE} ease-in-out infinite both; }
-    .bgGrid { animation: bgSettle ${CYCLE} ease-in-out infinite both; }
-    .bg0 { animation-delay: 0s; }
-    .bg1 { animation-delay: 0.2s; }
-    .bg2 { animation-delay: 0.4s; }
     .nm {
       transform-box: fill-box;
       transform-origin: center;
       animation: nameLight ${CYCLE} ease-out infinite both;
     }
-    .sweep { animation: sweepGlow ${CYCLE} ease-in-out infinite both; }
     ${waveCss}
     ${nameCss}
   `;
-
-  const sweepClipY = gY0 - 4;
-  const sweepClipH = gridRows * gStep + 8;
 
   const body = `
     ${cardFrame(W, H, theme)}
@@ -215,21 +181,7 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
     ${avatarGroups}
     <text x="424" y="64" font-size="14" font-weight="700" fill="${theme.accentStrong}" letter-spacing="1">${escXml(tagLine)}</text>
     ${sampleBadge(1150, 44, theme, isSample)}
-    ${bgMarkup}
     <g>${fgGroups}</g>
-    <defs>
-      <clipPath id="nameArea">
-        <rect x="${gX0}" y="${sweepClipY}" width="${gWidth}" height="${sweepClipH}" rx="4"/>
-      </clipPath>
-      <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="${theme.squares[4]}" stop-opacity="0"/>
-        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.85"/>
-        <stop offset="100%" stop-color="${theme.squares[4]}" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <g clip-path="url(#nameArea)">
-      <rect class="sweep" x="${gX0}" y="${sweepClipY}" width="160" height="${sweepClipH}" fill="url(#sweepGrad)"/>
-    </g>
     <text x="424" y="330" font-size="20" font-weight="700" fill="${theme.text}">${escXml(config.role)}</text>
     <rect x="424" y="352" width="12" height="12" rx="2.5" fill="${theme.squares[3]}"/>
     <text x="444" y="363" font-size="14" fill="${theme.muted}">${escXml(config.location)}</text>
