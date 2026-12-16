@@ -88,15 +88,15 @@
     <line x1="36" y1="282" x2="594" y2="282" stroke="#2E1A1C" stroke-width="1"/>
     
         <rect class="blk sb_0_0" x="75" y="264" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_0_1" x="75" y="246" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_0_2" x="75" y="228" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_0_3" x="75" y="210" width="48" height="14" rx="3" fill="#9A1218"/><rect class="blk sb_0_4" x="75" y="192" width="48" height="14" rx="3" fill="#9A1218"/><rect class="blk sb_0_5" x="75" y="174" width="48" height="14" rx="3" fill="#E1141A"/><rect class="blk sb_0_6" x="75" y="156" width="48" height="14" rx="3" fill="#E1141A"/><rect class="blk sb_0_7" x="75" y="138" width="48" height="14" rx="3" fill="#E1141A"/><rect class="blk sb_0_8" x="75" y="120" width="48" height="14" rx="3" fill="#FF5A5E"/><rect class="blk sb_0_9" x="75" y="102" width="48" height="14" rx="3" fill="#FF5A5E"/>
-        <text class="num sn_0" x="99" y="92" text-anchor="middle" font-size="21" font-weight="700" fill="#FBF3EC">528</text>
+        <text class="num sn_0" x="99" y="92" text-anchor="middle" font-size="21" font-weight="700" fill="#FBF3EC">522</text>
         <text x="99" y="314" text-anchor="middle" font-size="15" font-weight="700" fill="#A98F8B">COMMITS</text>
       
         <rect class="blk sb_1_0" x="183" y="264" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_1_1" x="183" y="246" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_1_2" x="183" y="228" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_1_3" x="183" y="210" width="48" height="14" rx="3" fill="#9A1218"/><rect class="blk sb_1_4" x="183" y="192" width="48" height="14" rx="3" fill="#9A1218"/><rect class="blk sb_1_5" x="183" y="174" width="48" height="14" rx="3" fill="#E1141A"/>
-        <text class="num sn_1" x="207" y="164" text-anchor="middle" font-size="21" font-weight="700" fill="#FBF3EC">38</text>
+        <text class="num sn_1" x="207" y="164" text-anchor="middle" font-size="21" font-weight="700" fill="#FBF3EC">37</text>
         <text x="207" y="314" text-anchor="middle" font-size="15" font-weight="700" fill="#A98F8B">PRS</text>
       
         <rect class="blk sb_2_0" x="291" y="264" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_2_1" x="291" y="246" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_2_2" x="291" y="228" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_2_3" x="291" y="210" width="48" height="14" rx="3" fill="#9A1218"/>
-        <text class="num sn_2" x="315" y="200" text-anchor="middle" font-size="21" font-weight="700" fill="#FBF3EC">15</text>
+        <text class="num sn_2" x="315" y="200" text-anchor="middle" font-size="21" font-weight="700" fill="#FBF3EC">14</text>
         <text x="315" y="314" text-anchor="middle" font-size="15" font-weight="700" fill="#A98F8B">ISSUES</text>
       
         <rect class="blk sb_3_0" x="399" y="264" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_3_1" x="399" y="246" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_3_2" x="399" y="228" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_3_3" x="399" y="210" width="48" height="14" rx="3" fill="#9A1218"/>
