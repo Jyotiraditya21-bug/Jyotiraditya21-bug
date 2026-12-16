@@ -77,15 +77,34 @@ async function avatarTo40x40Grid(config) {
     .raw()
     .toBuffer();
 
+  // Sample outer corners to estimate background band, keeping face/hair contrast crisp.
+  const borderVals = [];
+  for (let r = 0; r < 40; r += 1) {
+    for (let c = 0; c < 40; c += 1) {
+      if (r < 2 || c < 2 || c > 37) borderVals.push(raw[r * 40 + c]);
+    }
+  }
+  borderVals.sort((a, b) => a - b);
+  const bgMedian = borderVals[Math.floor(borderVals.length / 2)] || 45;
+
   const grid = new Array(1600);
   for (let i = 0; i < 1600; i += 1) {
     const lum = raw[i];
-    if (lum < 24) {
+    const r = Math.floor(i / 40);
+    const c = i % 40;
+    const isOuter = r < 4 || c < 3 || c > 36;
+    if (isOuter && Math.abs(lum - bgMedian) < 20) {
+      grid[i] = 0;
+      continue;
+    }
+    // Map dark hair slightly above background (level 1-2) and bright skin/headphones up to 6.
+    if (lum < 28) {
+      grid[i] = 1;
+    } else if (Math.abs(lum - bgMedian) < 16 && lum < 72) {
       grid[i] = 0;
     } else {
-      const t = Math.max(0, Math.min(1, (lum - 24) / 165));
-      const gamma = Math.pow(t, 0.72);
-      grid[i] = Math.min(6, Math.max(1, Math.round(1 + gamma * 5)));
+      const norm = Math.max(0, Math.min(1, (lum - 40) / 205));
+      grid[i] = Math.min(6, Math.max(2, Math.round(2 + norm * 4)));
     }
   }
   return grid;
