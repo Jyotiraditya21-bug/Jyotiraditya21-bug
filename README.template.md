@@ -4,6 +4,7 @@
   <img width="100%" src="assets/hero.svg" alt="Build, test, ship">
   <br><br>
   <a href="#portfolio"><img src="https://img.shields.io/badge/PORTFOLIO-0891B2?style=flat-square&color=0891B2" alt="Portfolio"></a>
+  <a href="#open-source"><img src="https://img.shields.io/badge/OPEN_SOURCE-111827?style=flat-square&color=1E293B" alt="Open Source"></a>
   <a href="#stack"><img src="https://img.shields.io/badge/STACK-111827?style=flat-square&color=1E293B" alt="Stack"></a>
   <a href="#metrics"><img src="https://img.shields.io/badge/METRICS-111827?style=flat-square&color=1E293B" alt="Metrics"></a>
   <a href="#activity"><img src="https://img.shields.io/badge/ACTIVITY-111827?style=flat-square&color=1E293B" alt="Activity"></a>
@@ -77,6 +78,35 @@
     </td>
   </tr>
 </table>
+
+<img width="100%" src="assets/divider.svg" alt="Section divider">
+
+## Open Source
+
+<div id="open-source">
+  <table>
+    <tr>
+      <td width="50%" valign="top">
+        <strong>crewAIInc/crewAI</strong> &middot;
+        <a href="https://github.com/crewAIInc/crewAI/commits/main?author=__GITHUB_USERNAME__"><img src="https://img.shields.io/badge/CONTRIBUTOR-0891B2?style=flat-square" alt="CrewAI Contributor"></a>
+        <br>
+        <sub>Multi-agent framework &middot; Merged PR <a href="https://github.com/crewAIInc/crewAI/pull/10742">#10742</a> (MCP per-call lifecycle docs across 4 locales)</sub>
+        <br><br>
+        <a href="https://github.com/crewAIInc/crewAI/pull/10742"><img src="https://img.shields.io/badge/MERGED_PR-0891B2?style=flat-square&logo=github" alt="Merged PR #10742"></a>
+        <a href="https://github.com/crewAIInc/crewAI/commits/main?author=__GITHUB_USERNAME__"><img src="https://img.shields.io/badge/COMMITS-1E293B?style=flat-square&logo=git" alt="Commits on main"></a>
+      </td>
+      <td width="50%" valign="top">
+        <strong>Upstream Reviews Adopted</strong>
+        <br>
+        <sub>Targeted bug &amp; edge-case reviews incorporated by authors</sub>
+        <br><br>
+        <a href="https://github.com/crewAIInc/crewAI/pull/10627"><img src="https://img.shields.io/badge/crewAI_%2310627-1E293B?style=flat-square&logo=github" alt="crewAI PR #10627"></a>
+        <a href="https://github.com/run-llama/llama_index/pull/24880"><img src="https://img.shields.io/badge/llama__index_%2324880-1E293B?style=flat-square&logo=github" alt="llama_index PR #24880"></a>
+        <a href="https://github.com/run-llama/llama_index/pull/24818"><img src="https://img.shields.io/badge/llama__index_%2324818-1E293B?style=flat-square&logo=github" alt="llama_index PR #24818"></a>
+      </td>
+    </tr>
+  </table>
+</div>
 
 <img width="100%" src="assets/divider.svg" alt="Section divider">
 
