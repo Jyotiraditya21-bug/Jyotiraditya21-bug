@@ -1,0 +1,111 @@
+{
+  "username": "Jyotiraditya21-bug",
+  "headerName": "JIMMY",
+  "role": "AI/ML & Agentic AI Engineer · CrewAI Contributor",
+  "location": "Ahmedabad, India",
+  "avatar": {
+    "file": "profile/avatar.jpg",
+    "crop": {
+      "left": 0.22,
+      "top": 0.02,
+      "width": 0.56,
+      "height": 0.54
+    }
+  },
+  "about": [
+    {
+      "message": "contributing upstream to crewAI (merged) & LlamaIndex",
+      "date": "Dec 2026"
+    },
+    {
+      "message": "building zero-trust ACL enforcement for RAG pipelines",
+      "date": "Nov 2026"
+    },
+    {
+      "message": "shipped RepoMind & LuminateAI multi-agent apps",
+      "date": "Oct 2026"
+    },
+    {
+      "message": "started building AI/ML systems and deep learning apps",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "PyTorch", "icon": "pytorch" },
+    { "name": "FastAPI", "icon": "fastapi" },
+    { "name": "LangGraph", "icon": "langchain" },
+    { "name": "CrewAI", "icon": "crewai" },
+    { "name": "LlamaIndex", "icon": "llamaindex" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "React", "icon": "react" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "Redis", "icon": "redis" },
+    { "name": "Hugging Face", "icon": "huggingface" },
+    { "name": "Google Cloud", "icon": "googlecloud" },
+    { "name": "Git", "icon": "git" }
+  ],
+  "projects": [
+    {
+      "name": "permission-aware-RAG",
+      "url": "https://github.com/Jyotiraditya21-bug/permission-aware-RAG",
+      "description": "Zero-trust RAG enforcing document ACLs before vector retrieval.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["rag", "security", "acl"]
+    },
+    {
+      "name": "LuminateAI",
+      "url": "https://github.com/Jyotiraditya21-bug/LuminateAI",
+      "description": "Self-updating research assistant using RAPTOR, CRAG, and arXiv.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "tags": ["raptor", "crag", "nextjs"]
+    },
+    {
+      "name": "RepoMind",
+      "url": "https://github.com/Jyotiraditya21-bug/RepoMind",
+      "description": "Multi-agent LangGraph codebase onboarding with graphs and Q&A.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["langgraph", "agents", "rag"]
+    },
+    {
+      "name": "LLMBench",
+      "url": "https://github.com/Jyotiraditya21-bug/LLMBench",
+      "description": "LLM evaluation, regression testing, red teaming, and cost analysis.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["evals", "red-team", "llm"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@versatile_jimmy2110",
+      "icon": "instagram",
+      "url": "https://www.instagram.com/versatile_jimmy2110/"
+    },
+    {
+      "label": "GitHub",
+      "handle": "Jyotiraditya21-bug",
+      "icon": "github",
+      "url": "https://github.com/Jyotiraditya21-bug"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "jyotiraditya-parmar",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/jyotiraditya-parmar-996977283/"
+    },
+    {
+      "label": "Email",
+      "handle": "jimmycodes2110",
+      "icon": "gmail",
+      "url": "mailto:jimmycodes2110@gmail.com"
+    }
+  ]
+}
