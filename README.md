@@ -143,10 +143,10 @@
     <td width="50%" valign="top">
       <strong>Public activity</strong><br><br>
       <!-- RECENT_ACTIVITY:START -->
-- Commented in [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI)
-- Updated a pull request in [`Jyotiraditya21-bug/LuminateAI`](https://github.com/Jyotiraditya21-bug/LuminateAI)
-- Updated an issue in [`Jyotiraditya21-bug/LuminateAI`](https://github.com/Jyotiraditya21-bug/LuminateAI)
-- Pushed to [`Jyotiraditya21-bug/llama_index`](https://github.com/Jyotiraditya21-bug/llama_index)
+- Updated a pull request in [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI)
+- Updated a pull request in [`Jyotiraditya21-bug/permission-aware-RAG`](https://github.com/Jyotiraditya21-bug/permission-aware-RAG)
+- Updated an issue in [`Jyotiraditya21-bug/permission-aware-RAG`](https://github.com/Jyotiraditya21-bug/permission-aware-RAG)
+- Forked [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI)
       <!-- RECENT_ACTIVITY:END -->
     </td>
   </tr>
@@ -165,7 +165,7 @@
   <br><br>
   <img src="https://komarev.com/ghpvc/?username=Jyotiraditya21-bug&label=PROFILE+VIEWS&color=1E293B&style=flat-square" alt="Profile views">
   <br><br>
-  <sub>UPDATED 15 Dec 2026 · 23:17 UTC</sub>
+  <sub>UPDATED 16 Dec 2026 · 14:29 UTC</sub>
 </div>
 
 <img width="100%" src="assets/divider.svg" alt="Section divider">
