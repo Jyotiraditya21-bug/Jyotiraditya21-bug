@@ -82,7 +82,8 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
   for (let r = 0; r < 40; r += 1) {
     for (let c = 0; c < 40; c += 1) {
       const level = avatarGrid[r * 40 + c];
-      const fill = theme.avatarRamp[level];
+      const shadeIdx = theme.name === 'light' ? (level === 0 ? 0 : 6 - Math.min(5, level - 1)) : level;
+      const fill = theme.avatarRamp[shadeIdx];
       const x = (avX0 + c * avStep).toFixed(1);
       const y = (avY0 + r * avStep).toFixed(1);
       const bucket = Math.min(19, Math.floor((r + c) / 4));
