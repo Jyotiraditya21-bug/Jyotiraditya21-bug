@@ -179,13 +179,13 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
     ${cardFrame(W, H, theme)}
     <rect x="28" y="28" width="364" height="364" rx="10" fill="${theme.surface}" stroke="${theme.border}"/>
     ${avatarGroups}
-    <text x="424" y="64" font-size="14" font-weight="700" fill="${theme.accentStrong}" letter-spacing="1">${escXml(tagLine)}</text>
+    <text x="424" y="62" font-size="19" font-weight="700" fill="${theme.accentStrong}" letter-spacing="1">${escXml(tagLine)}</text>
     ${sampleBadge(1150, 44, theme, isSample)}
     <g>${fgGroups}</g>
-    <text x="424" y="330" font-size="20" font-weight="700" fill="${theme.text}">${escXml(config.role)}</text>
-    <rect x="424" y="352" width="12" height="12" rx="2.5" fill="${theme.squares[3]}"/>
-    <text x="444" y="363" font-size="14" fill="${theme.muted}">${escXml(config.location)}</text>
-    <rect x="424" y="382" width="816" height="2" fill="${theme.border}"/>
+    <text x="424" y="330" font-size="25" font-weight="700" fill="${theme.text}">${escXml(config.role)}</text>
+    <rect x="424" y="352" width="14" height="14" rx="3" fill="${theme.squares[3]}"/>
+    <text x="448" y="365" font-size="19" fill="${theme.muted}">${escXml(config.location)}</text>
+    <rect x="424" y="384" width="816" height="2" fill="${theme.border}"/>
   `;
 
   return wrapSvg({
@@ -201,33 +201,34 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
 export async function buildAboutCard(config, theme) {
   const W = 1280;
   const rows = config.about.slice(0, 4);
-  const H = 96 + rows.length * 46;
+  const rowStep = 54;
+  const H = 104 + rows.length * rowStep;
   const textPool = `ABOUT git log --graph --oneline (HEAD -> main) ${rows.map((r) => `${shortHash(r.message)} ${r.message} ${r.date}`).join(' ')}`;
   const fontCss = await embeddedFontCss(textPool);
 
-  const lineStartY = 86;
-  const lineEndY = lineStartY + (rows.length - 1) * 46;
+  const lineStartY = 96;
+  const lineEndY = lineStartY + (rows.length - 1) * rowStep;
   const railLen = Math.max(40, lineEndY - lineStartY);
 
   const rowMarkup = rows
     .map((row, idx) => {
-      const y = lineStartY + idx * 46;
+      const y = lineStartY + idx * rowStep;
       const hash = shortHash(`${row.message}-${row.date}`);
       const isHead = idx === 0;
       const hashX = 82;
-      const msgX = isHead ? 286 : 168;
+      const msgX = isHead ? 326 : 180;
       const headBadge = isHead
-        ? `<rect x="164" y="${y - 14}" width="110" height="22" rx="4" fill="${theme.squares[1]}" stroke="${theme.squares[3]}"/>
-           <text x="219" y="${y + 1}" text-anchor="middle" font-size="11" font-weight="700" fill="${theme.accentStrong}">HEAD -&gt; main</text>`
+        ? `<rect x="176" y="${y - 18}" width="136" height="28" rx="5" fill="${theme.squares[1]}" stroke="${theme.squares[3]}"/>
+           <text x="244" y="${y + 2}" text-anchor="middle" font-size="15" font-weight="700" fill="${theme.accentStrong}">HEAD -&gt; main</text>`
         : '';
       const dotFill = isHead ? theme.squares[4] : theme.squares[3 - Math.min(2, idx - 1)];
 
       return `<g class="commit r${idx}">
-        <rect x="47" y="${y - 7}" width="14" height="14" rx="3" fill="${dotFill}" stroke="${theme.bg}" stroke-width="2"/>
-        <text x="${hashX}" y="${y + 4}" font-size="13" font-weight="700" fill="${theme.accentStrong}">${hash}</text>
+        <rect x="46" y="${y - 8}" width="16" height="16" rx="3.5" fill="${dotFill}" stroke="${theme.bg}" stroke-width="2"/>
+        <text x="${hashX}" y="${y + 5}" font-size="18" font-weight="700" fill="${theme.accentStrong}">${hash}</text>
         ${headBadge}
-        <text x="${msgX}" y="${y + 4}" font-size="14" fill="${theme.text}">${escXml(row.message)}</text>
-        <text x="1244" y="${y + 4}" text-anchor="end" font-size="13" fill="${theme.muted}">${escXml(row.date)}</text>
+        <text x="${msgX}" y="${y + 5}" font-size="19" fill="${theme.text}">${escXml(row.message)}</text>
+        <text x="1244" y="${y + 5}" text-anchor="end" font-size="17" fill="${theme.muted}">${escXml(row.date)}</text>
       </g>`;
     })
     .join('');
@@ -261,7 +262,7 @@ export async function buildAboutCard(config, theme) {
 
   const body = `
     ${cardFrame(W, H, theme)}
-    <text x="36" y="42" font-size="12" font-weight="700" fill="${theme.muted}" letter-spacing="1.2">ABOUT  //  git log --graph --oneline</text>
+    <text x="36" y="46" font-size="17" font-weight="700" fill="${theme.muted}" letter-spacing="1.2">ABOUT  //  git log --graph --oneline</text>
     <line class="rail" x1="54" y1="${lineStartY}" x2="54" y2="${lineEndY}" stroke="${theme.squares[3]}" stroke-width="3" stroke-linecap="round"/>
     ${rowMarkup}
   `;
@@ -282,10 +283,10 @@ export async function buildStackCard(config, theme) {
   const cols = 8;
   const rows = Math.ceil(items.length / cols);
   const tileW = 138;
-  const tileH = 92;
+  const tileH = 102;
   const gap = 14;
   const x0 = 39;
-  const y0 = 66;
+  const y0 = 72;
   const H = y0 + rows * tileH + (rows - 1) * gap + 32;
 
   const textPool = `STACK TOOLS ${items.map((i) => i.name).join(' ')}`;
@@ -297,12 +298,12 @@ export async function buildStackCard(config, theme) {
       const c = idx % cols;
       const x = x0 + c * (tileW + gap);
       const y = y0 + r * (tileH + gap);
-      const iconSvg = renderIcon(item.icon, x + tileW / 2 - 15, y + 16, 30, theme.text);
+      const iconSvg = renderIcon(item.icon, x + tileW / 2 - 16, y + 14, 32, theme.text);
       return `<g class="tile t${idx}">
         <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${theme.surface}" stroke="${theme.border}"/>
         <rect x="${x + tileW - 16}" y="${y + 8}" width="8" height="8" rx="2" fill="${theme.squares[2 + (idx % 3)]}"/>
         ${iconSvg}
-        <text x="${x + tileW / 2}" y="${y + 72}" text-anchor="middle" font-size="12" font-weight="700" fill="${theme.text}">${escXml(item.name)}</text>
+        <text x="${x + tileW / 2}" y="${y + 78}" text-anchor="middle" font-size="15" font-weight="700" fill="${theme.text}">${escXml(item.name)}</text>
       </g>`;
     })
     .join('');
@@ -329,7 +330,7 @@ export async function buildStackCard(config, theme) {
 
   const body = `
     ${cardFrame(W, H, theme)}
-    <text x="36" y="42" font-size="12" font-weight="700" fill="${theme.muted}" letter-spacing="1.2">STACK  //  ${items.length} TOOLS</text>
+    <text x="36" y="46" font-size="17" font-weight="700" fill="${theme.muted}" letter-spacing="1.2">STACK  //  ${items.length} TOOLS</text>
     ${tiles}
   `;
 
@@ -345,7 +346,7 @@ export async function buildStackCard(config, theme) {
 
 export async function buildStatsCard(data, theme, isSample) {
   const W = 630;
-  const H = 330;
+  const H = 350;
   const stats = data.stats;
   const metrics = [
     { label: 'COMMITS', value: stats.commits },
@@ -360,12 +361,12 @@ export async function buildStatsCard(data, theme, isSample) {
 
   const maxVal = Math.max(100, ...metrics.map((m) => m.value));
   const maxBlocks = 10;
-  const blockW = 46;
+  const blockW = 48;
   const blockH = 14;
   const blockGap = 4;
-  const baseY = 270;
+  const baseY = 282;
   const colStep = 108;
-  const x0 = 76;
+  const x0 = 75;
 
   let blockRules = '';
   const towers = metrics
@@ -391,8 +392,8 @@ export async function buildStatsCard(data, theme, isSample) {
       blockRules += `.sn_${colIdx} { animation-delay: ${numDelay}s; }\n`;
       return `
         ${blocks.join('')}
-        <text class="num sn_${colIdx}" x="${cx + blockW / 2}" y="${topY}" text-anchor="middle" font-size="14" font-weight="700" fill="${theme.text}">${m.value}</text>
-        <text x="${cx + blockW / 2}" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="${theme.muted}">${m.label}</text>
+        <text class="num sn_${colIdx}" x="${cx + blockW / 2}" y="${topY}" text-anchor="middle" font-size="21" font-weight="700" fill="${theme.text}">${m.value}</text>
+        <text x="${cx + blockW / 2}" y="314" text-anchor="middle" font-size="15" font-weight="700" fill="${theme.muted}">${m.label}</text>
       `;
     })
     .join('');
@@ -419,7 +420,7 @@ export async function buildStatsCard(data, theme, isSample) {
 
   const body = `
     ${cardFrame(W, H, theme)}
-    <text x="30" y="40" font-size="12" font-weight="700" fill="${theme.muted}" letter-spacing="1.2">STATS  //  LOG SCALE</text>
+    <text x="30" y="44" font-size="17" font-weight="700" fill="${theme.muted}" letter-spacing="1.2">STATS  //  LOG SCALE</text>
     ${sampleBadge(508, 22, theme, isSample)}
     <line x1="36" y1="${baseY}" x2="${W - 36}" y2="${baseY}" stroke="${theme.border}" stroke-width="1"/>
     ${towers}
@@ -437,7 +438,7 @@ export async function buildStatsCard(data, theme, isSample) {
 
 export async function buildLanguagesCard(data, theme, isSample) {
   const W = 630;
-  const H = 330;
+  const H = 350;
 
   const rawLangs = (data.languages || []).slice(0, 5);
   const topSum = rawLangs.reduce((acc, l) => acc + l.percent, 0);
@@ -486,8 +487,8 @@ export async function buildLanguagesCard(data, theme, isSample) {
   const cell = 19;
   const gap = 4;
   const step = cell + gap;
-  const gx0 = 34;
-  const gy0 = 70;
+  const gx0 = 30;
+  const gy0 = 78;
   const waveGroups = Array.from({ length: 20 }, () => []);
 
   for (let idx = 0; idx < 100; idx += 1) {
@@ -505,14 +506,14 @@ export async function buildLanguagesCard(data, theme, isSample) {
     .map((rects, w) => `<g class="lg w${w}">${rects.join('')}</g>`)
     .join('');
 
-  const legendX = 296;
+  const legendX = 282;
   const legendSvg = items
     .map((item, idx) => {
-      const y = 84 + idx * 36;
+      const y = 96 + idx * 42;
       return `<g>
-        <rect x="${legendX}" y="${y - 11}" width="14" height="14" rx="3" fill="${item.color}" stroke="${theme.border}"/>
-        <text x="${legendX + 24}" y="${y}" font-size="13" font-weight="700" fill="${theme.text}">${escXml(item.name)}</text>
-        <text x="${W - 34}" y="${y}" text-anchor="end" font-size="13" fill="${theme.muted}">${item.percent.toFixed(1)}%</text>
+        <rect x="${legendX}" y="${y - 14}" width="16" height="16" rx="3.5" fill="${item.color}" stroke="${theme.border}"/>
+        <text x="${legendX + 26}" y="${y}" font-size="18" font-weight="700" fill="${theme.text}">${escXml(item.name)}</text>
+        <text x="${W - 28}" y="${y}" text-anchor="end" font-size="17" fill="${theme.muted}">${item.percent.toFixed(1)}%</text>
       </g>`;
     })
     .join('');
@@ -539,7 +540,7 @@ export async function buildLanguagesCard(data, theme, isSample) {
 
   const body = `
     ${cardFrame(W, H, theme)}
-    <text x="30" y="40" font-size="12" font-weight="700" fill="${theme.muted}" letter-spacing="1.2">LANGUAGES  //  1 SQUARE = 1%</text>
+    <text x="30" y="44" font-size="17" font-weight="700" fill="${theme.muted}" letter-spacing="1.2">LANGUAGES  //  1 SQUARE = 1%</text>
     ${sampleBadge(508, 22, theme, isSample)}
     ${gridSvg}
     ${legendSvg}
@@ -572,7 +573,7 @@ function levelIndex(level) {
 
 export async function buildStreakCard(data, theme, isSample) {
   const W = 1280;
-  const H = 300;
+  const H = 316;
   const weeks = (data.calendar?.weeks || []).slice(-53);
   const longestDates = data.streaks?.longest?.dates || [];
   const longestSet = new Set(longestDates);
@@ -662,39 +663,39 @@ export async function buildStreakCard(data, theme, isSample) {
     ${streakCss}
   `;
 
-  const sx = 866;
+  const sx = 860;
   const statPanel = `
     <g transform="translate(${sx}, 68)">
-      <rect x="0" y="0" width="378" height="58" rx="8" fill="${theme.surface}" stroke="${theme.border}"/>
-      <text x="16" y="24" font-size="11" font-weight="700" fill="${theme.muted}">TOTAL CONTRIBUTIONS</text>
-      <text x="16" y="45" font-size="11" fill="${theme.muted}">Past 12 months</text>
-      <text x="362" y="38" text-anchor="end" font-size="22" font-weight="700" fill="${theme.text}">${escXml(totalStr)}</text>
+      <rect x="0" y="0" width="384" height="68" rx="8" fill="${theme.surface}" stroke="${theme.border}"/>
+      <text x="16" y="26" font-size="15" font-weight="700" fill="${theme.muted}">TOTAL CONTRIBUTIONS</text>
+      <text x="16" y="52" font-size="14" fill="${theme.muted}">Past 12 months</text>
+      <text x="368" y="44" text-anchor="end" font-size="28" font-weight="700" fill="${theme.text}">${escXml(totalStr)}</text>
     </g>
-    <g transform="translate(${sx}, 138)">
-      <rect x="0" y="0" width="378" height="58" rx="8" fill="${theme.surface}" stroke="${theme.border}"/>
-      <text x="16" y="24" font-size="11" font-weight="700" fill="${theme.muted}">CURRENT STREAK</text>
-      <text x="16" y="45" font-size="11" fill="${theme.muted}">${escXml(curRange)}</text>
-      <text x="362" y="38" text-anchor="end" font-size="20" font-weight="700" fill="${theme.accentStrong}">${escXml(curStr)}</text>
+    <g transform="translate(${sx}, 148)">
+      <rect x="0" y="0" width="384" height="68" rx="8" fill="${theme.surface}" stroke="${theme.border}"/>
+      <text x="16" y="26" font-size="15" font-weight="700" fill="${theme.muted}">CURRENT STREAK</text>
+      <text x="16" y="52" font-size="14" fill="${theme.muted}">${escXml(curRange)}</text>
+      <text x="368" y="44" text-anchor="end" font-size="25" font-weight="700" fill="${theme.accentStrong}">${escXml(curStr)}</text>
     </g>
-    <g transform="translate(${sx}, 208)">
-      <rect x="0" y="0" width="378" height="58" rx="8" fill="${theme.surface}" stroke="${theme.squares[3]}"/>
-      <text x="16" y="24" font-size="11" font-weight="700" fill="${theme.accentStrong}">LONGEST STREAK</text>
-      <text x="16" y="45" font-size="11" fill="${theme.muted}">${escXml(longRange)}</text>
-      <text x="362" y="38" text-anchor="end" font-size="20" font-weight="700" fill="${theme.text}">${escXml(longStr)}</text>
+    <g transform="translate(${sx}, 228)">
+      <rect x="0" y="0" width="384" height="68" rx="8" fill="${theme.surface}" stroke="${theme.squares[3]}"/>
+      <text x="16" y="26" font-size="15" font-weight="700" fill="${theme.accentStrong}">LONGEST STREAK</text>
+      <text x="16" y="52" font-size="14" fill="${theme.muted}">${escXml(longRange)}</text>
+      <text x="368" y="44" text-anchor="end" font-size="25" font-weight="700" fill="${theme.text}">${escXml(longStr)}</text>
     </g>
   `;
 
   const body = `
     ${cardFrame(W, H, theme)}
-    <text x="36" y="42" font-size="12" font-weight="700" fill="${theme.muted}" letter-spacing="1.2">STREAK  //  CONTRIBUTION CALENDAR</text>
+    <text x="36" y="46" font-size="17" font-weight="700" fill="${theme.muted}" letter-spacing="1.2">STREAK  //  CONTRIBUTION CALENDAR</text>
     ${sampleBadge(738, 24, theme, isSample)}
     ${baseWeeksSvg}
     ${streakRects.map((r) => r.svg).join('')}
-    <text x="36" y="216" font-size="11" fill="${theme.muted}">Highlighted squares trace the longest active streak day by day.</text>
-    <g transform="translate(682, 204)">
-      <text x="0" y="10" font-size="10" fill="${theme.muted}">Less</text>
-      ${theme.squares.map((c, i) => `<rect x="${30 + i * 16}" y="0" width="12" height="12" rx="2.5" fill="${c}"/>`).join('')}
-      <text x="116" y="10" font-size="10" fill="${theme.muted}">More</text>
+    <text x="36" y="226" font-size="14" fill="${theme.muted}">Highlighted squares trace the longest active streak day by day.</text>
+    <g transform="translate(658, 212)">
+      <text x="0" y="13" font-size="14" fill="${theme.muted}">Less</text>
+      ${theme.squares.map((c, i) => `<rect x="${42 + i * 17}" y="1" width="13" height="13" rx="2.5" fill="${c}"/>`).join('')}
+      <text x="134" y="13" font-size="14" fill="${theme.muted}">More</text>
     </g>
     ${statPanel}
   `;
@@ -711,14 +712,14 @@ export async function buildStreakCard(data, theme, isSample) {
 
 export async function buildProjectsHeadingCard(config, theme) {
   const W = 1280;
-  const H = 68;
+  const H = 74;
   const title = 'PROJECTS  //  SELECTED BUILDS';
   const fontCss = await embeddedFontCss(`${title} ${config.projects.length} REPOS`);
 
   const squares = [0, 1, 2, 3]
     .map(
       (i) =>
-        `<rect class="ph p${i}" x="${1140 + i * 24}" y="26" width="16" height="16" rx="3" fill="${theme.squares[i + 1]}"/>`
+        `<rect class="ph p${i}" x="${1140 + i * 24}" y="29" width="16" height="16" rx="3" fill="${theme.squares[i + 1]}"/>`
     )
     .join('');
 
@@ -739,7 +740,7 @@ export async function buildProjectsHeadingCard(config, theme) {
 
   const body = `
     ${cardFrame(W, H, theme)}
-    <text x="36" y="40" font-size="13" font-weight="700" fill="${theme.text}" letter-spacing="1.2">${title}</text>
+    <text x="36" y="44" font-size="18" font-weight="700" fill="${theme.text}" letter-spacing="1.2">${title}</text>
     ${squares}
   `;
 
@@ -755,19 +756,19 @@ export async function buildProjectsHeadingCard(config, theme) {
 
 export async function buildProjectCard(project, index, theme) {
   const W = 630;
-  const H = 196;
-  const descLines = wrapLines(project.description, 52, 2);
+  const H = 224;
+  const descLines = wrapLines(project.description, 44, 2);
   const tags = (project.tags || []).slice(0, 3);
   const textPool = `${project.name} ${descLines.join(' ')} ${project.language} ${tags.join(' ')} ->`;
   const fontCss = await embeddedFontCss(textPool);
 
-  let tagX = 165;
+  let tagX = 188;
   const tagMarkup = tags
     .map((t) => {
-      const tw = t.length * 8 + 18;
+      const tw = t.length * 9.5 + 22;
       const svg = `<g>
-        <rect x="${tagX}" y="140" width="${tw}" height="24" rx="4" fill="${theme.surface}" stroke="${theme.border}"/>
-        <text x="${tagX + tw / 2}" y="156" text-anchor="middle" font-size="11" fill="${theme.muted}">${escXml(t)}</text>
+        <rect x="${tagX}" y="162" width="${tw}" height="28" rx="5" fill="${theme.surface}" stroke="${theme.border}"/>
+        <text x="${tagX + tw / 2}" y="181" text-anchor="middle" font-size="14" fill="${theme.muted}">${escXml(t)}</text>
       </g>`;
       tagX += tw + 8;
       return svg;
@@ -777,7 +778,7 @@ export async function buildProjectCard(project, index, theme) {
   const descMarkup = descLines
     .map(
       (line, i) =>
-        `<text x="30" y="${84 + i * 22}" font-size="13" fill="${theme.muted}">${escXml(line)}</text>`
+        `<text x="30" y="${96 + i * 26}" font-size="17" fill="${theme.muted}">${escXml(line)}</text>`
     )
     .join('');
 
@@ -795,12 +796,12 @@ export async function buildProjectCard(project, index, theme) {
   const body = `
     ${cardFrame(W, H, theme)}
     <g class="cardIn">
-      <rect x="30" y="28" width="12" height="12" rx="3" fill="${theme.squares[4]}"/>
-      <text x="52" y="39" font-size="18" font-weight="700" fill="${theme.text}">${escXml(project.name)}</text>
-      <text x="${W - 30}" y="39" text-anchor="end" font-size="16" font-weight="700" fill="${theme.accentStrong}">-&gt;</text>
+      <rect x="30" y="30" width="14" height="14" rx="3.5" fill="${theme.squares[4]}"/>
+      <text x="54" y="44" font-size="23" font-weight="700" fill="${theme.text}">${escXml(project.name)}</text>
+      <text x="${W - 30}" y="44" text-anchor="end" font-size="22" font-weight="700" fill="${theme.accentStrong}">-&gt;</text>
       ${descMarkup}
-      <circle cx="36" cy="152" r="5" fill="${project.languageColor || theme.squares[3]}"/>
-      <text x="48" y="156" font-size="12" font-weight="700" fill="${theme.text}">${escXml(project.language)}</text>
+      <circle cx="36" cy="176" r="6" fill="${project.languageColor || theme.squares[3]}"/>
+      <text x="50" y="182" font-size="16" font-weight="700" fill="${theme.text}">${escXml(project.language)}</text>
       ${tagMarkup}
     </g>
   `;
@@ -817,10 +818,10 @@ export async function buildProjectCard(project, index, theme) {
 
 export async function buildLinkCard(link, index, theme) {
   const W = 300;
-  const H = 86;
+  const H = 96;
   const textPool = `${link.label} ${link.handle}`;
   const fontCss = await embeddedFontCss(textPool);
-  const iconSvg = renderIcon(link.icon, 24, 27, 30, theme.accentStrong);
+  const iconSvg = renderIcon(link.icon, 23, 31, 28, theme.accentStrong);
 
   const css = `
     @keyframes btnPulse {
@@ -836,11 +837,10 @@ export async function buildLinkCard(link, index, theme) {
   const body = `
     ${cardFrame(W, H, theme)}
     <g class="lk">
-      <rect x="16" y="19" width="46" height="46" rx="9" fill="${theme.surface}" stroke="${theme.border}"/>
+      <rect x="14" y="23" width="46" height="46" rx="9" fill="${theme.surface}" stroke="${theme.border}"/>
       ${iconSvg}
-      <text x="76" y="37" font-size="14" font-weight="700" fill="${theme.text}">${escXml(link.label)}</text>
-      <text x="76" y="57" font-size="11" fill="${theme.muted}">${escXml(link.handle)}</text>
-      <rect x="272" y="37" width="10" height="10" rx="2" fill="${theme.squares[3]}"/>
+      <text x="72" y="42" font-size="19" font-weight="700" fill="${theme.text}">${escXml(link.label)}</text>
+      <text x="72" y="66" font-size="14" fill="${theme.muted}">${escXml(link.handle)}</text>
     </g>
   `;
 
@@ -856,14 +856,14 @@ export async function buildLinkCard(link, index, theme) {
 
 export async function buildFooterCard(theme) {
   const W = 1280;
-  const H = 96;
+  const H = 104;
   const leftText = '$ git push origin main';
   const rightText = 'Everything up-to-date';
   const fontCss = await embeddedFontCss(`${leftText} ${rightText}`);
 
-  const totalSquares = 24;
-  const x0 = 400;
-  const sqSize = 14;
+  const totalSquares = 22;
+  const x0 = 432;
+  const sqSize = 15;
   const gap = 6;
   let rules = '';
   const bars = Array.from({ length: totalSquares }, (_, i) => {
@@ -871,7 +871,7 @@ export async function buildFooterCard(theme) {
     const delay = (i * 0.08).toFixed(2);
     const shade = theme.squares[1 + Math.min(3, Math.floor((i / totalSquares) * 4))];
     rules += `.fb${i} { animation-delay: ${delay}s; }\n`;
-    return `<rect class="fb fb${i}" x="${x}" y="41" width="${sqSize}" height="${sqSize}" rx="3" fill="${shade}"/>`;
+    return `<rect class="fb fb${i}" x="${x}" y="45" width="${sqSize}" height="${sqSize}" rx="3" fill="${shade}"/>`;
   }).join('');
 
   const css = `
@@ -896,9 +896,9 @@ export async function buildFooterCard(theme) {
 
   const body = `
     ${cardFrame(W, H, theme)}
-    <text x="36" y="53" font-size="14" font-weight="700" fill="${theme.text}">${leftText}</text>
+    <text x="36" y="58" font-size="19" font-weight="700" fill="${theme.text}">${leftText}</text>
     ${bars}
-    <text class="done" x="${W - 36}" y="53" text-anchor="end" font-size="14" font-weight="700" fill="${theme.accentStrong}">${rightText}</text>
+    <text class="done" x="${W - 36}" y="58" text-anchor="end" font-size="19" font-weight="700" fill="${theme.accentStrong}">${rightText}</text>
   `;
 
   return wrapSvg({

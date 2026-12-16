@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="630" height="196" viewBox="0 0 630 196" role="img" aria-label="RepoMind repository card">
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="224" viewBox="0 0 630 224" role="img" aria-label="RepoMind repository card">
   <title>RepoMind repository card</title>
   <style>
     
@@ -39,23 +39,23 @@
     }
   </style>
   
-    <rect x="0.5" y="0.5" width="629" height="195" rx="14" fill="#140A0B" stroke="#2E1A1C" stroke-width="1"/>
+    <rect x="0.5" y="0.5" width="629" height="223" rx="14" fill="#140A0B" stroke="#2E1A1C" stroke-width="1"/>
     <g class="cardIn">
-      <rect x="30" y="28" width="12" height="12" rx="3" fill="#FF5A5E"/>
-      <text x="52" y="39" font-size="18" font-weight="700" fill="#FBF3EC">RepoMind</text>
-      <text x="600" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#FF5A5E">-&gt;</text>
-      <text x="30" y="84" font-size="13" fill="#A98F8B">Multi-agent LangGraph codebase onboarding with</text><text x="30" y="106" font-size="13" fill="#A98F8B">graphs and Q&amp;A.</text>
-      <circle cx="36" cy="152" r="5" fill="#3572A5"/>
-      <text x="48" y="156" font-size="12" font-weight="700" fill="#FBF3EC">Python</text>
+      <rect x="30" y="30" width="14" height="14" rx="3.5" fill="#FF5A5E"/>
+      <text x="54" y="44" font-size="23" font-weight="700" fill="#FBF3EC">RepoMind</text>
+      <text x="600" y="44" text-anchor="end" font-size="22" font-weight="700" fill="#FF5A5E">-&gt;</text>
+      <text x="30" y="96" font-size="17" fill="#A98F8B">Multi-agent LangGraph codebase onboarding</text><text x="30" y="122" font-size="17" fill="#A98F8B">with graphs and Q&amp;A.</text>
+      <circle cx="36" cy="176" r="6" fill="#3572A5"/>
+      <text x="50" y="182" font-size="16" font-weight="700" fill="#FBF3EC">Python</text>
       <g>
-        <rect x="165" y="140" width="90" height="24" rx="4" fill="#1D0F10" stroke="#2E1A1C"/>
-        <text x="210" y="156" text-anchor="middle" font-size="11" fill="#A98F8B">langgraph</text>
+        <rect x="188" y="162" width="107.5" height="28" rx="5" fill="#1D0F10" stroke="#2E1A1C"/>
+        <text x="241.75" y="181" text-anchor="middle" font-size="14" fill="#A98F8B">langgraph</text>
       </g><g>
-        <rect x="263" y="140" width="66" height="24" rx="4" fill="#1D0F10" stroke="#2E1A1C"/>
-        <text x="296" y="156" text-anchor="middle" font-size="11" fill="#A98F8B">agents</text>
+        <rect x="303.5" y="162" width="79" height="28" rx="5" fill="#1D0F10" stroke="#2E1A1C"/>
+        <text x="343" y="181" text-anchor="middle" font-size="14" fill="#A98F8B">agents</text>
       </g><g>
-        <rect x="337" y="140" width="42" height="24" rx="4" fill="#1D0F10" stroke="#2E1A1C"/>
-        <text x="358" y="156" text-anchor="middle" font-size="11" fill="#A98F8B">rag</text>
+        <rect x="390.5" y="162" width="50.5" height="28" rx="5" fill="#1D0F10" stroke="#2E1A1C"/>
+        <text x="415.75" y="181" text-anchor="middle" font-size="14" fill="#A98F8B">rag</text>
       </g>
     </g>
   

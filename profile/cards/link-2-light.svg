@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="86" viewBox="0 0 300 86" role="img" aria-label="LinkedIn link button">
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="96" viewBox="0 0 300 96" role="img" aria-label="LinkedIn link button">
   <title>LinkedIn link button</title>
   <style>
     
@@ -39,13 +39,12 @@
     }
   </style>
   
-    <rect x="0.5" y="0.5" width="299" height="85" rx="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1"/>
+    <rect x="0.5" y="0.5" width="299" height="95" rx="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1"/>
     <g class="lk">
-      <rect x="16" y="19" width="46" height="46" rx="9" fill="#F4E6DC" stroke="#EAD3CC"/>
-      <g transform="translate(24, 27) scale(1.2500)"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z" fill="#9A0B10"/></g>
-      <text x="76" y="37" font-size="14" font-weight="700" fill="#1E0B0C">LinkedIn</text>
-      <text x="76" y="57" font-size="11" fill="#7A5E5A">jyotiraditya-parmar</text>
-      <rect x="272" y="37" width="10" height="10" rx="2" fill="#E1141A"/>
+      <rect x="14" y="23" width="46" height="46" rx="9" fill="#F4E6DC" stroke="#EAD3CC"/>
+      <g transform="translate(23, 31) scale(1.1667)"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z" fill="#9A0B10"/></g>
+      <text x="72" y="42" font-size="19" font-weight="700" fill="#1E0B0C">LinkedIn</text>
+      <text x="72" y="66" font-size="14" fill="#7A5E5A">jyotiraditya-parmar</text>
     </g>
   
 </svg>

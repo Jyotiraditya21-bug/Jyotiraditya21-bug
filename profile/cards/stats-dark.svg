@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="630" height="330" viewBox="0 0 630 330" role="img" aria-label="GitHub stats towers">
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="350" viewBox="0 0 630 350" role="img" aria-label="GitHub stats towers">
   <title>GitHub stats towers</title>
   <style>
     
@@ -82,30 +82,30 @@
     }
   </style>
   
-    <rect x="0.5" y="0.5" width="629" height="329" rx="14" fill="#140A0B" stroke="#2E1A1C" stroke-width="1"/>
-    <text x="30" y="40" font-size="12" font-weight="700" fill="#A98F8B" letter-spacing="1.2">STATS  //  LOG SCALE</text>
+    <rect x="0.5" y="0.5" width="629" height="349" rx="14" fill="#140A0B" stroke="#2E1A1C" stroke-width="1"/>
+    <text x="30" y="44" font-size="17" font-weight="700" fill="#A98F8B" letter-spacing="1.2">STATS  //  LOG SCALE</text>
     
-    <line x1="36" y1="270" x2="594" y2="270" stroke="#2E1A1C" stroke-width="1"/>
+    <line x1="36" y1="282" x2="594" y2="282" stroke="#2E1A1C" stroke-width="1"/>
     
-        <rect class="blk sb_0_0" x="76" y="252" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_0_1" x="76" y="234" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_0_2" x="76" y="216" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_0_3" x="76" y="198" width="46" height="14" rx="3" fill="#9A1218"/><rect class="blk sb_0_4" x="76" y="180" width="46" height="14" rx="3" fill="#9A1218"/><rect class="blk sb_0_5" x="76" y="162" width="46" height="14" rx="3" fill="#E1141A"/><rect class="blk sb_0_6" x="76" y="144" width="46" height="14" rx="3" fill="#E1141A"/><rect class="blk sb_0_7" x="76" y="126" width="46" height="14" rx="3" fill="#E1141A"/><rect class="blk sb_0_8" x="76" y="108" width="46" height="14" rx="3" fill="#FF5A5E"/><rect class="blk sb_0_9" x="76" y="90" width="46" height="14" rx="3" fill="#FF5A5E"/>
-        <text class="num sn_0" x="99" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#FBF3EC">522</text>
-        <text x="99" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="#A98F8B">COMMITS</text>
+        <rect class="blk sb_0_0" x="75" y="264" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_0_1" x="75" y="246" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_0_2" x="75" y="228" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_0_3" x="75" y="210" width="48" height="14" rx="3" fill="#9A1218"/><rect class="blk sb_0_4" x="75" y="192" width="48" height="14" rx="3" fill="#9A1218"/><rect class="blk sb_0_5" x="75" y="174" width="48" height="14" rx="3" fill="#E1141A"/><rect class="blk sb_0_6" x="75" y="156" width="48" height="14" rx="3" fill="#E1141A"/><rect class="blk sb_0_7" x="75" y="138" width="48" height="14" rx="3" fill="#E1141A"/><rect class="blk sb_0_8" x="75" y="120" width="48" height="14" rx="3" fill="#FF5A5E"/><rect class="blk sb_0_9" x="75" y="102" width="48" height="14" rx="3" fill="#FF5A5E"/>
+        <text class="num sn_0" x="99" y="92" text-anchor="middle" font-size="21" font-weight="700" fill="#FBF3EC">524</text>
+        <text x="99" y="314" text-anchor="middle" font-size="15" font-weight="700" fill="#A98F8B">COMMITS</text>
       
-        <rect class="blk sb_1_0" x="184" y="252" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_1_1" x="184" y="234" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_1_2" x="184" y="216" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_1_3" x="184" y="198" width="46" height="14" rx="3" fill="#9A1218"/><rect class="blk sb_1_4" x="184" y="180" width="46" height="14" rx="3" fill="#9A1218"/><rect class="blk sb_1_5" x="184" y="162" width="46" height="14" rx="3" fill="#E1141A"/>
-        <text class="num sn_1" x="207" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#FBF3EC">37</text>
-        <text x="207" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="#A98F8B">PRS</text>
+        <rect class="blk sb_1_0" x="183" y="264" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_1_1" x="183" y="246" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_1_2" x="183" y="228" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_1_3" x="183" y="210" width="48" height="14" rx="3" fill="#9A1218"/><rect class="blk sb_1_4" x="183" y="192" width="48" height="14" rx="3" fill="#9A1218"/><rect class="blk sb_1_5" x="183" y="174" width="48" height="14" rx="3" fill="#E1141A"/>
+        <text class="num sn_1" x="207" y="164" text-anchor="middle" font-size="21" font-weight="700" fill="#FBF3EC">38</text>
+        <text x="207" y="314" text-anchor="middle" font-size="15" font-weight="700" fill="#A98F8B">PRS</text>
       
-        <rect class="blk sb_2_0" x="292" y="252" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_2_1" x="292" y="234" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_2_2" x="292" y="216" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_2_3" x="292" y="198" width="46" height="14" rx="3" fill="#9A1218"/>
-        <text class="num sn_2" x="315" y="188" text-anchor="middle" font-size="14" font-weight="700" fill="#FBF3EC">14</text>
-        <text x="315" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="#A98F8B">ISSUES</text>
+        <rect class="blk sb_2_0" x="291" y="264" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_2_1" x="291" y="246" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_2_2" x="291" y="228" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_2_3" x="291" y="210" width="48" height="14" rx="3" fill="#9A1218"/>
+        <text class="num sn_2" x="315" y="200" text-anchor="middle" font-size="21" font-weight="700" fill="#FBF3EC">15</text>
+        <text x="315" y="314" text-anchor="middle" font-size="15" font-weight="700" fill="#A98F8B">ISSUES</text>
       
-        <rect class="blk sb_3_0" x="400" y="252" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_3_1" x="400" y="234" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_3_2" x="400" y="216" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_3_3" x="400" y="198" width="46" height="14" rx="3" fill="#9A1218"/>
-        <text class="num sn_3" x="423" y="188" text-anchor="middle" font-size="14" font-weight="700" fill="#FBF3EC">12</text>
-        <text x="423" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="#A98F8B">STARS</text>
+        <rect class="blk sb_3_0" x="399" y="264" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_3_1" x="399" y="246" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_3_2" x="399" y="228" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_3_3" x="399" y="210" width="48" height="14" rx="3" fill="#9A1218"/>
+        <text class="num sn_3" x="423" y="200" text-anchor="middle" font-size="21" font-weight="700" fill="#FBF3EC">12</text>
+        <text x="423" y="314" text-anchor="middle" font-size="15" font-weight="700" fill="#A98F8B">STARS</text>
       
-        <rect class="blk sb_4_0" x="508" y="252" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_4_1" x="508" y="234" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_4_2" x="508" y="216" width="46" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_4_3" x="508" y="198" width="46" height="14" rx="3" fill="#9A1218"/><rect class="blk sb_4_4" x="508" y="180" width="46" height="14" rx="3" fill="#9A1218"/>
-        <text class="num sn_4" x="531" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#FBF3EC">22</text>
-        <text x="531" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="#A98F8B">REPOS</text>
+        <rect class="blk sb_4_0" x="507" y="264" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_4_1" x="507" y="246" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_4_2" x="507" y="228" width="48" height="14" rx="3" fill="#5A0D12"/><rect class="blk sb_4_3" x="507" y="210" width="48" height="14" rx="3" fill="#9A1218"/><rect class="blk sb_4_4" x="507" y="192" width="48" height="14" rx="3" fill="#9A1218"/>
+        <text class="num sn_4" x="531" y="182" text-anchor="middle" font-size="21" font-weight="700" fill="#FBF3EC">22</text>
+        <text x="531" y="314" text-anchor="middle" font-size="15" font-weight="700" fill="#A98F8B">REPOS</text>
       
   
 </svg>
