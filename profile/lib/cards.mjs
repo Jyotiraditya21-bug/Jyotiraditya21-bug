@@ -21,6 +21,7 @@ function wrapSvg({ width, height, title, css, body, fontText }) {
         opacity: 1 !important;
         transform: none !important;
       }
+      .sweep { opacity: 0 !important; }
     }
   </style>
   ${body}
@@ -122,7 +123,7 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
     }
   }
 
-  const bgCells = [];
+  const bgGroups = [[], [], []];
   const fgCols = Array.from({ length: gridCols }, () => []);
   for (let r = 0; r < gridRows; r += 1) {
     for (let c = 0; c < gridCols; c += 1) {
@@ -134,13 +135,17 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
           `<rect x="${x}" y="${y}" width="${gCell}" height="${gCell}" rx="3" fill="${theme.squares[3]}"/>`
         );
       } else {
-        const randLv = rng() > 0.72 ? (rng() > 0.5 ? 2 : 1) : 0;
-        bgCells.push(
+        const randLv = rng() > 0.65 ? (rng() > 0.45 ? 2 : 1) : 0;
+        bgGroups[(r + c) % 3].push(
           `<rect x="${x}" y="${y}" width="${gCell}" height="${gCell}" rx="3" fill="${theme.squares[randLv]}"/>`
         );
       }
     }
   }
+
+  const bgMarkup = bgGroups
+    .map((rects, idx) => `<g class="bgGrid bg${idx}">${rects.join('')}</g>`)
+    .join('');
 
   const fgGroups = fgCols
     .map((rects, col) =>
@@ -153,35 +158,50 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
     .join('\n');
   const nameCss = fgCols
     .map((rects, c) =>
-      rects.length ? `.c${c} { animation-delay: ${(0.45 + c * 0.045).toFixed(3)}s; }` : ''
+      rects.length ? `.c${c} { animation-delay: ${(0.35 + c * 0.075).toFixed(3)}s; }` : ''
     )
     .join('\n');
 
   const css = `
     @keyframes sqPop {
       0% { opacity: 0.08; }
-      6% { opacity: 1; }
-      88% { opacity: 1; }
-      94% { opacity: 0.08; }
+      8% { opacity: 1; }
+      82% { opacity: 1; }
+      91% { opacity: 0.08; }
       100% { opacity: 0.08; }
     }
+    @keyframes bgSettle {
+      0% { opacity: 0.92; }
+      12% { opacity: 0.42; }
+      82% { opacity: 0.42; }
+      92% { opacity: 0.92; }
+      100% { opacity: 0.92; }
+    }
     @keyframes nameLight {
-      0% { opacity: 0.14; }
-      5% { opacity: 1; filter: brightness(1.32); }
-      14% { opacity: 1; filter: brightness(1); }
-      88% { opacity: 1; filter: brightness(1); }
-      94% { opacity: 0.14; }
-      100% { opacity: 0.14; }
+      0% { opacity: 0.10; transform: scale(0.65); }
+      7% { opacity: 1; transform: scale(1.08); }
+      13% { opacity: 1; transform: scale(1); }
+      82% { opacity: 1; transform: scale(1); }
+      91% { opacity: 0.10; transform: scale(0.65); }
+      100% { opacity: 0.10; transform: scale(0.65); }
     }
     @keyframes sweepGlow {
-      0%, 20% { opacity: 0; transform: translateX(-180px); }
-      30% { opacity: 0.28; }
-      44% { opacity: 0; transform: translateX(840px); }
+      0%, 26% { opacity: 0; transform: translateX(-180px); }
+      38% { opacity: 0.55; }
+      54% { opacity: 0; transform: translateX(840px); }
       100% { opacity: 0; transform: translateX(840px); }
     }
     .av { animation: sqPop ${CYCLE} ease-in-out infinite both; }
-    .nm { animation: nameLight ${CYCLE} ease-in-out infinite both; }
-    .sweep { animation: sweepGlow ${CYCLE} ease-in-out infinite; }
+    .bgGrid { animation: bgSettle ${CYCLE} ease-in-out infinite both; }
+    .bg0 { animation-delay: 0s; }
+    .bg1 { animation-delay: 0.2s; }
+    .bg2 { animation-delay: 0.4s; }
+    .nm {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nameLight ${CYCLE} ease-out infinite both;
+    }
+    .sweep { animation: sweepGlow ${CYCLE} ease-in-out infinite both; }
     ${waveCss}
     ${nameCss}
   `;
@@ -195,7 +215,7 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
     ${avatarGroups}
     <text x="424" y="64" font-size="14" font-weight="700" fill="${theme.accentStrong}" letter-spacing="1">${escXml(tagLine)}</text>
     ${sampleBadge(1150, 44, theme, isSample)}
-    <g opacity="0.55">${bgCells.join('')}</g>
+    ${bgMarkup}
     <g>${fgGroups}</g>
     <defs>
       <clipPath id="nameArea">
@@ -203,12 +223,12 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
       </clipPath>
       <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0%" stop-color="${theme.squares[4]}" stop-opacity="0"/>
-        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.85"/>
         <stop offset="100%" stop-color="${theme.squares[4]}" stop-opacity="0"/>
       </linearGradient>
     </defs>
     <g clip-path="url(#nameArea)">
-      <rect class="sweep" opacity="0" x="${gX0}" y="${sweepClipY}" width="160" height="${sweepClipH}" fill="url(#sweepGrad)"/>
+      <rect class="sweep" x="${gX0}" y="${sweepClipY}" width="160" height="${sweepClipH}" fill="url(#sweepGrad)"/>
     </g>
     <text x="424" y="330" font-size="20" font-weight="700" fill="${theme.text}">${escXml(config.role)}</text>
     <rect x="424" y="352" width="12" height="12" rx="2.5" fill="${theme.squares[3]}"/>
@@ -673,15 +693,19 @@ export async function buildStreakCard(data, theme, isSample) {
       100% { opacity: 0.1; }
     }
     @keyframes streakLit {
-      0%, 6% { opacity: 0.15; filter: brightness(0.8); }
-      12% { opacity: 1; filter: brightness(1.35); }
-      22% { opacity: 1; filter: brightness(1); }
-      88% { opacity: 1; filter: brightness(1); }
-      95% { opacity: 0.15; }
-      100% { opacity: 0.15; }
+      0%, 6% { opacity: 0.15; transform: scale(0.75); }
+      12% { opacity: 1; transform: scale(1.18); }
+      20% { opacity: 1; transform: scale(1); }
+      88% { opacity: 1; transform: scale(1); }
+      95% { opacity: 0.15; transform: scale(0.75); }
+      100% { opacity: 0.15; transform: scale(0.75); }
     }
     .cal { animation: calIn ${CYCLE} ease-in-out infinite both; }
-    .st { animation: streakLit ${CYCLE} ease-in-out infinite both; }
+    .st {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: streakLit ${CYCLE} ease-in-out infinite both;
+    }
     ${waveCss}
     ${streakCss}
   `;

@@ -39,6 +39,7 @@
         opacity: 1 !important;
         transform: none !important;
       }
+      .sweep { opacity: 0 !important; }
     }
   </style>
   
