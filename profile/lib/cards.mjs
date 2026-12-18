@@ -66,9 +66,10 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
   const W = 1280;
   const H = 420;
   const nameUpper = (config.headerName || 'DEV').toUpperCase().slice(0, 8);
-  const subtitle = `${config.role}  |  ${config.location}`;
+  const contributorLine = (config.contributor || '').trim();
+  const subtitle = `${config.role}  |  ${contributorLine}  |  ${config.location}`;
   const tagLine = `@${config.username}`;
-  const textPool = `${tagLine} ${nameUpper} ${subtitle} CREWAI CONTRIBUTOR OPEN SOURCE ${isSample ? 'SAMPLE DATA' : ''}`;
+  const textPool = `${tagLine} ${nameUpper} ${subtitle} CONTRIBUTOR OPEN SOURCE ${isSample ? 'SAMPLE DATA' : ''}`;
   const fontCss = await embeddedFontCss(textPool);
 
   // Left 40x40 avatar mosaic grouped into 20 diagonal wave bands.
@@ -175,6 +176,18 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
     ${nameCss}
   `;
 
+  const roleY = contributorLine ? 318 : 330;
+  const roleSize = contributorLine ? 24 : 25;
+  const contributorMarkup = contributorLine
+    ? `\n    <text x="424" y="348" font-size="18" font-weight="700" fill="${theme.accentStrong}">${escXml(contributorLine)}</text>`
+    : '';
+  const locRectY = contributorLine ? 364 : 352;
+  const locRectSize = contributorLine ? 13 : 14;
+  const locTextX = contributorLine ? 446 : 448;
+  const locTextY = contributorLine ? 376 : 365;
+  const locTextSize = contributorLine ? 17 : 19;
+  const dividerY = contributorLine ? 392 : 384;
+
   const body = `
     ${cardFrame(W, H, theme)}
     <rect x="28" y="28" width="364" height="364" rx="10" fill="${theme.surface}" stroke="${theme.border}"/>
@@ -182,10 +195,10 @@ export async function buildHeaderCard(config, theme, avatarGrid, isSample) {
     <text x="424" y="62" font-size="19" font-weight="700" fill="${theme.accentStrong}" letter-spacing="1">${escXml(tagLine)}</text>
     ${sampleBadge(1150, 44, theme, isSample)}
     <g>${fgGroups}</g>
-    <text x="424" y="330" font-size="25" font-weight="700" fill="${theme.text}">${escXml(config.role)}</text>
-    <rect x="424" y="352" width="14" height="14" rx="3" fill="${theme.squares[3]}"/>
-    <text x="448" y="365" font-size="19" fill="${theme.muted}">${escXml(config.location)}</text>
-    <rect x="424" y="384" width="816" height="2" fill="${theme.border}"/>
+    <text x="424" y="${roleY}" font-size="${roleSize}" font-weight="700" fill="${theme.text}">${escXml(config.role)}</text>${contributorMarkup}
+    <rect x="424" y="${locRectY}" width="${locRectSize}" height="${locRectSize}" rx="3" fill="${theme.squares[3]}"/>
+    <text x="${locTextX}" y="${locTextY}" font-size="${locTextSize}" fill="${theme.muted}">${escXml(config.location)}</text>
+    <rect x="424" y="${dividerY}" width="816" height="2" fill="${theme.border}"/>
   `;
 
   return wrapSvg({
