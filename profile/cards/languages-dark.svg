@@ -74,7 +74,7 @@
       </g><g>
         <rect x="282" y="124" width="16" height="16" rx="3.5" fill="#E1141A" stroke="#2E1A1C"/>
         <text x="308" y="138" font-size="18" font-weight="700" fill="#FBF3EC">Python</text>
-        <text x="602" y="138" text-anchor="end" font-size="17" fill="#A98F8B">36.2%</text>
+        <text x="602" y="138" text-anchor="end" font-size="17" fill="#A98F8B">36.3%</text>
       </g><g>
         <rect x="282" y="166" width="16" height="16" rx="3.5" fill="#9A1218" stroke="#2E1A1C"/>
         <text x="308" y="180" font-size="18" font-weight="700" fill="#FBF3EC">TypeScript</text>
