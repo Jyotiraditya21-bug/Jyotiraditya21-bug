@@ -74,15 +74,15 @@
       </g><g>
         <rect x="282" y="124" width="16" height="16" rx="3.5" fill="#E1141A" stroke="#2E1A1C"/>
         <text x="308" y="138" font-size="18" font-weight="700" fill="#FBF3EC">Python</text>
-        <text x="602" y="138" text-anchor="end" font-size="17" fill="#A98F8B">36.3%</text>
+        <text x="602" y="138" text-anchor="end" font-size="17" fill="#A98F8B">36.2%</text>
       </g><g>
         <rect x="282" y="166" width="16" height="16" rx="3.5" fill="#9A1218" stroke="#2E1A1C"/>
         <text x="308" y="180" font-size="18" font-weight="700" fill="#FBF3EC">TypeScript</text>
-        <text x="602" y="180" text-anchor="end" font-size="17" fill="#A98F8B">10.8%</text>
+        <text x="602" y="180" text-anchor="end" font-size="17" fill="#A98F8B">10.9%</text>
       </g><g>
         <rect x="282" y="208" width="16" height="16" rx="3.5" fill="#5A0D12" stroke="#2E1A1C"/>
         <text x="308" y="222" font-size="18" font-weight="700" fill="#FBF3EC">HTML</text>
-        <text x="602" y="222" text-anchor="end" font-size="17" fill="#A98F8B">6.3%</text>
+        <text x="602" y="222" text-anchor="end" font-size="17" fill="#A98F8B">6.2%</text>
       </g><g>
         <rect x="282" y="250" width="16" height="16" rx="3.5" fill="#420F12" stroke="#2E1A1C"/>
         <text x="308" y="264" font-size="18" font-weight="700" fill="#FBF3EC">CSS</text>
